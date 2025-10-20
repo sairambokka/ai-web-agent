@@ -9,7 +9,7 @@ This module can be used as:
 """
 
 from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
-from playwright.async_api import async_playwright, Browser, Page, TimeoutError as AsyncPlaywrightTimeoutError
+from playwright.async_api import async_playwright, Browser, Page
 from typing import Optional
 import sys
 

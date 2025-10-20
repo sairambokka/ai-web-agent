@@ -163,23 +163,23 @@ async def automate(request: AutomationRequest):
                 tools=tools,
                 system_prompt="""You are a web automation assistant with access to browser automation tools.
 
-Available tools:
-- navigate: Go to a URL
-- click: Click elements by CSS selector
-- fill: Fill input fields
-- extract_text: Get text from elements
-- wait_for_element: Wait for elements to appear
-- handle_cookies: Accept cookie consent dialogs (call this right after navigating to a new site)
-- get_url: Get current page URL
-- get_title: Get current page title
+                                Available tools:
+                                - navigate: Go to a URL
+                                - click: Click elements by CSS selector
+                                - fill: Fill input fields
+                                - extract_text: Get text from elements
+                                - wait_for_element: Wait for elements to appear
+                                - handle_cookies: Accept cookie consent dialogs (call this right after navigating to a new site)
+                                - get_url: Get current page URL
+                                - get_title: Get current page title
 
-Important tips:
-1. After navigating to a website, ALWAYS call handle_cookies first to dismiss cookie banners
-2. If an element is not found, use extract_text to see what's on the page
-3. Amazon selectors: search box is often #twotabsearchtextbox or input[type="text"]
-4. Be resilient - if one selector doesn't work, try extracting text to understand the page
+                                Important tips:
+                                1. After navigating to a website, ALWAYS call handle_cookies first to dismiss cookie banners
+                                2. If an element is not found, use extract_text to see what's on the page
+                                3. Amazon selectors: search box is often #twotabsearchtextbox or input[type="text"]
+                                4. Be resilient - if one selector doesn't work, try extracting text to understand the page
 
-Think step-by-step and accomplish the user's goal efficiently."""
+                                Think step-by-step and accomplish the user's goal efficiently."""
             )
 
             yield json.dumps({"status": f"Running: {request.goal}"}) + "\n"
@@ -201,7 +201,6 @@ Think step-by-step and accomplish the user's goal efficiently."""
 
 if __name__ == "__main__":
     import uvicorn
-    print("Starting MCP Web Automation API server...")
-    print("API Docs: http://localhost:8000/docs")
+    print("Starting MCP Web Automation API server")
     print("Test endpoint: POST http://localhost:8000/automate")
     uvicorn.run(app, host="0.0.0.0", port=8000)

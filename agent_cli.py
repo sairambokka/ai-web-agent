@@ -1,3 +1,17 @@
+"""
+Simple LangChain Web Automation CLI
+
+Command-line interface for AI-driven web automation using LangChain and Playwright.
+No server required - runs automation tasks directly from the terminal.
+
+Usage:
+    # Interactive mode
+    python agent_cli.py
+
+    # Command mode
+    python agent_cli.py "Find laptop prices on Amazon"
+"""
+
 from langchain_community.agent_toolkits import PlayWrightBrowserToolkit
 from playwright.async_api import async_playwright
 from langchain.agents import create_agent
@@ -21,11 +35,13 @@ async def main():
 
     print(f"\nExecuting task: {user_query}\n")
 
+    # Playwright initialization
     playwright = await async_playwright().start()
     browser = await playwright.chromium.launch(headless=True)
     toolkit = PlayWrightBrowserToolkit.from_browser(async_browser=browser)
     tools = toolkit.get_tools()
 
+    # Tested with claude AI because it is better at agentic tasks compared to GPT
     llm = ChatAnthropic(
         model_name="claude-haiku-4-5-20251001", temperature=0
     )
@@ -38,6 +54,7 @@ async def main():
         system_prompt=system_prompt
     )
 
+    # Asynchronous streaming because of playwright functionality
     async for step in agent.astream(
         {"messages": [("user", user_query)]},
         stream_mode="values",
